@@ -149,7 +149,7 @@ class DNSWebHook:
                 return [b'X-Hook-Signature missing or invalid']
 
         body = json.loads(request_body.decode('UTF-8'))
-        if body["model"] != "ipaddress":
+        if body["object_type"] != "ipam.ipaddress":
             status = '400 Wrong model'
             start_response(status, headers)
             return [b'Wrong model']
